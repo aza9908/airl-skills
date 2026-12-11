@@ -313,7 +313,14 @@ rm -rf ~/.claude/skills/airl-*
 
 ## Для тех, кто развивает навыки
 
-Проверки, которые должны проходить перед каждым обновлением `main`:
+Проверки, которые должны проходить перед каждым обновлением `main`. Всё, что не требует
+базы, запускает одна команда (её же запускает CI на каждый pull request):
+
+```bash
+pip install -r requirements-dev.txt && bash scripts/check.sh
+```
+
+Тесты с базой запускаются отдельно и только на пустой тестовой базе:
 
 ```bash
 DATABASE_URL=<пустая тестовая база PostgreSQL 16> bash skills/airl-modules/scripts/test_modules.sh
