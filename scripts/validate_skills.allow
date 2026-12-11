@@ -1,0 +1,2 @@
+# Exceptions for scripts/validate_skills.py. Format: mention|path <skill|*> <target>  # reason
+path airl-context scripts/x.sh  # placeholder in a table of example commands for the user's project
