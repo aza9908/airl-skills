@@ -1,0 +1,4 @@
+# Dev tools for scripts/check.sh (skills themselves need only the Python stdlib)
+pytest>=8
+pyyaml>=6
+shellcheck-py>=0.10
