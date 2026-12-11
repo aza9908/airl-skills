@@ -156,6 +156,9 @@ def test_kb_chunks():
 def test_kb_index_and_search_in_postgres():
     dsn = os.environ.get("TEST_DATABASE_URL")
     if not dsn:
+        if "pytest" in sys.modules:
+            import pytest
+            pytest.skip("нет TEST_DATABASE_URL")
         print("  (пропущено: нет TEST_DATABASE_URL)")
         return
     import psycopg

@@ -33,6 +33,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -238,7 +239,12 @@ class FakeGitHub:
 
 def run(*args) -> tuple[int, str, str]:
     out, err = io.StringIO(), io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+    # GitHub Actions sets GITHUB_REPOSITORY to the repo running CI (this one,
+    # which is public), and collect.py treats it as the collection repo and
+    # refuses to write. The tests use a temporary collection, so hide it.
+    env = {k: v for k, v in os.environ.items() if k != "GITHUB_REPOSITORY"}
+    with mock.patch.dict(os.environ, env, clear=True), \
+            contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         code = collect.main(list(args))
     return code, out.getvalue(), err.getvalue()
 
