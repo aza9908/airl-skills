@@ -14,7 +14,7 @@
 | 2 | Терминал пишет `git` «не является командой» после установки | закрыть и снова открыть VS Code; не помогло — переустановить git с настройками по умолчанию | У | [00-novice.md](00-novice.md), шаг 2 |
 | 3 | `command not found: claude` | поставить плагин из панели Claude: `/plugins` → Marketplaces → `aza9908/airl-skills` → Plugins → `airl` | У | [README](../README.md#установка) |
 | 4 | Набрал `/airl` — список пустой | перезагрузить окно (**Developer: Reload Window**); проверить `claude plugin list` — должна быть строка `airl@airl-skills` `enabled` | У | [README](../README.md#если-что-то-не-работает) |
-| 5 | Каждый навык в списке дважды | навыки стоят двумя способами; удалить один: `rm -rf ~/.claude/skills/airl-*` или `claude plugin uninstall airl@airl-skills` | У | [README](../README.md#удаление) |
+| 5 | Каждый навык в списке дважды | навыки стоят двумя способами; удалить один: скопированные файлы — командой из [README](../README.md#удаление), плагин — `claude plugin uninstall airl@airl-skills` | У | [README](../README.md#удаление) |
 | 6 | macOS спрашивает «открыть программу из интернета?» | нажать **Открыть**; если блокирует — Системные настройки → Конфиденциальность и безопасность → **Всё равно открыть** | У | [00-novice.md](00-novice.md), шаг 3 |
 | 7 | Корпоративный ноутбук блокирует установку или сайт GitHub | ИТ клиента разрешает VS Code, git, `github.com`, `claude.ai`; временно — личный ноутбук без рабочих данных | У → PM | [04-product-manager.md](04-product-manager.md), раздел 3 |
 | 8 | Commit пишет «configure user.name and user.email» | `git config --global user.name "Имя"` и `git config --global user.email "почта"` | У | [00-novice.md](00-novice.md), шаг 5 |

@@ -304,8 +304,11 @@ claude plugin uninstall airl@airl-skills
 Копирование (способ 2):
 
 ```bash
-rm -rf ~/.claude/skills/airl-*
+cd ~/.claude/skills && rm -rf airl-ai airl-architecture-extra airl-code-review airl-collect airl-connect airl-context airl-cybersecurity airl-debug airl-devops airl-dwh airl-hub airl-integrations airl-modules airl-progress airl-pwa airl-spec
 ```
+
+Не удаляйте по маске `airl-*`: так сотрутся и навыки другого набора AIRL
+([airl-vibecoding](https://github.com/aza9908/airl-vibecoding): `/airl-start`, `/airl-design` и другие).
 
 Ваши проекты не пострадают — удаляются только навыки.
 
